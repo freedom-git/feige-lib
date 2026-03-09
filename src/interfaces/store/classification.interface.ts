@@ -3,5 +3,5 @@ export interface Classification {
     readonly names?: object;
     readonly content: Array<string>;
     readonly noFullOrderDiscount: boolean;
-    readonly date: Date;
+    readonly date: string | Date;
 }

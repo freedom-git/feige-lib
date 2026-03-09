@@ -137,6 +137,7 @@ class Const {
         DISH_DESCRIPTION_MAX_LENGTH: 300,
         SPECIFICATION_NAME_MAX_LENGTH: 60,
         SPECIFICATION_DESCRIPTION_MAX_LENGTH: 60,
+        CLASSIFICATION_NAME_MAX_LENGTH: 30,
         STORE_NAME_MAX_LENGTH: 30,
         STORE_DESCRIPTION_MAX_LENGTH: 500,
         TABLE_NAME_MAX_LENGTH: 30,
@@ -175,6 +176,10 @@ class Const {
         MP: {
             ID: 'mp',
             NAME: '小程序功能',
+        },
+        AI_TOKEN: {
+            ID: 'aiToken',
+            NAME: 'AI Token',
         },
     };
     PROBATION = 10; // 公共试用期，当具体模块下没有该字段时，取这里的数据，单位：日
@@ -705,6 +710,7 @@ class Const {
         MEMBER: 'member',
         SMS_NUM: 'smsNum',
         PAY: 'pay',
+        AI_TOKEN: 'aiToken',
     };
     ORDER_EVENT = {
         CREATE: 'create',
@@ -821,6 +827,10 @@ class Const {
         DINE: 'dine',
         TAKEOUT: 'takeout',
     };
+    AI_MENU_IMAGE_PARSE_TIMEOUT = 600000; // 10 minutes
+    AI_MENU_TRANSLATE_TIMEOUT = 300000; // 5 minutes
+    AI_MENU_TRANSLATE_MAX_ITEMS = 6000; // max source-target pairs for translation
+    DISH_IMG_DEFAULT = 'https://feige-img-hub.oss-cn-hangzhou.aliyuncs.com/1592144190779-QRTrDtCm2n.jpg';
     AREA_CODE: {
         continent: ContinentEnum;
         en: string;

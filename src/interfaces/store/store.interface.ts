@@ -149,6 +149,9 @@ export interface Store {
         };
     };
     readonly smsNum: number;
+    readonly resource: {
+        aiToken: number;
+    };
     readonly smsNotificationSetting: {
         becomeMember: boolean;
         memberSave: boolean;

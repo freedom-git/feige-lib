@@ -12,6 +12,6 @@ export interface Specification {
         fare: number;
         fareType: string;
     }[];
-    date: Date | string;
+    date: string | Date;
     __v: number;
 }
