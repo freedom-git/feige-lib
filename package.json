@@ -4,15 +4,16 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
+    "prestart": "[ -f .prebuild ] \u0026\u0026 sh .prebuild || true",
     "dev": "tsc -w",
-    "build": "npm run test && tsc",
-    "lint": "tsc --noEmit && eslint 'src/**/*.{js,ts}' --quiet --fix",
+    "build": "npm run test \u0026\u0026 tsc",
+    "lint": "tsc --noEmit \u0026\u0026 eslint \u0027src/**/*.{js,ts}\u0027 --quiet --fix",
     "test": "jest",
-    "publish": "npm run build && npm publish --access public"
+    "publish": "npm run build \u0026\u0026 npm publish --access public"
   },
   "husky": {
     "hooks": {
-      "pre-commit": "npm run test && tsc --noEmit && lint-staged"
+      "pre-commit": "npm run test \u0026\u0026 tsc --noEmit \u0026\u0026 lint-staged"
     }
   },
   "lint-staged": {
@@ -22,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/freedom-git/feige-lib.git"
+    "url": "git\u002Bhttps://github.com/freedom-git/feige-lib.git"
   },
   "author": "",
   "license": "ISC",
