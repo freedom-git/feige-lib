@@ -42,6 +42,7 @@ export interface Content {
     dishSnapshot: DishSnapshot;
     count: number;
     weight?: number;
+    note?: string;
     delivering?: number;
     finished?: number;
     retreated?: number;
