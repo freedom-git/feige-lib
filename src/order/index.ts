@@ -14,6 +14,7 @@ export interface PrinteDishInfo {
     count: number;
     price: number;
     specifications: string[];
+    note?: string;
 }
 
 /**
@@ -37,7 +38,7 @@ export function getDishArrFromContents({
     };
     addSpecificationsAfterName?: boolean;
 }): PrinteDishInfo[] {
-    const result = contents.map((dishGroup) => {
+    const result: PrinteDishInfo[] = contents.map((dishGroup) => {
         const selectedNames = [];
         dishGroup.dishSnapshot.selectedSpecifications.forEach((selectedItems) => {
             selectedItems.content.forEach((tag) => {
@@ -63,6 +64,7 @@ export function getDishArrFromContents({
                     contents: order.content,
                 }) / dishGroup.count,
             specifications: selectedNames,
+            note: dishGroup.note,
         };
     });
     if (showBuffet && order.type === OrderTypeEnum.Buffet) {
