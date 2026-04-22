@@ -1,4 +1,3 @@
-import { EncodeTypeEnum } from '../../enum/printer.enum';
 import { DateFormat } from '../../enum/common.enum';
 export interface LanguageItem {
     readonly name: string;
@@ -11,5 +10,4 @@ export interface LanguageItem {
     readonly defaultAreaCode: string;
     readonly rtl?: boolean;
     readonly codepage: string;
-    readonly defaultPrintEncodeType: EncodeTypeEnum;
 }

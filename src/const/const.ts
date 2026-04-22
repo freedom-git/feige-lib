@@ -1,5 +1,5 @@
 import { DateFormat } from '../enum/common.enum';
-import { EncodeTypeEnum } from '../enum/printer.enum';
+
 import { ContinentEnum } from '../enum/continent.enum';
 import { LanguageItem } from '../interfaces/common/language.interface';
 class Const {
@@ -192,7 +192,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '86',
             codepage: 'cp936',
-            defaultPrintEncodeType: EncodeTypeEnum.CODEPAGE,
         },
         {
             name: 'English',
@@ -202,7 +201,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '61',
             codepage: 'cp936',
-            defaultPrintEncodeType: EncodeTypeEnum.CODEPAGE,
         },
         {
             name: '漢語',
@@ -212,7 +210,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '852',
             codepage: 'cp936',
-            defaultPrintEncodeType: EncodeTypeEnum.CODEPAGE,
         },
         {
             name: 'ئۇيغۇرچە',
@@ -225,7 +222,6 @@ class Const {
             defaultAreaCode: '86',
             rtl: true,
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Tiếng Việt',
@@ -235,7 +231,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '84',
             codepage: 'cp1258',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Deutsch',
@@ -245,7 +240,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '49',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: '日本語',
@@ -255,7 +249,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '81',
             codepage: 'cp936',
-            defaultPrintEncodeType: EncodeTypeEnum.CODEPAGE,
         },
         {
             name: '한국어',
@@ -265,7 +258,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '82',
             codepage: 'cp949',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Español',
@@ -275,7 +267,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '34',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Português',
@@ -285,7 +276,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '351',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Français',
@@ -295,7 +285,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '33',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Italiano',
@@ -305,7 +294,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '39',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'قازاقشا',
@@ -318,7 +306,6 @@ class Const {
             defaultAreaCode: '86',
             rtl: true,
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'čeština',
@@ -328,7 +315,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '420',
             codepage: 'cp852',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'ភាសាខ្មែរ', // Khmer
@@ -338,7 +324,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '855',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'ไทย', // Thai
@@ -348,7 +333,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '66',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'ລາວ', // Lao
@@ -358,7 +342,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '856',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'မြန်မာစာ', // Burmese
@@ -368,7 +351,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '95',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Bahasa Melayu', // Malay
@@ -378,7 +360,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '60',
             codepage: 'cp1252',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Filipino', // Filipino
@@ -388,7 +369,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '63',
             codepage: 'cp1252',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Polski', // Polish
@@ -398,7 +378,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '48',
             codepage: 'cp852',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Nederlands', // Dutch
@@ -408,7 +387,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '31',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Magyar', // Hungarian
@@ -418,7 +396,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '36',
             codepage: 'cp852',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Íslenska', // Icelandic
@@ -428,7 +405,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '354',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Norsk', // Norwegian
@@ -438,7 +414,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '47',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Sámegiella', // Sami
@@ -448,7 +423,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '47',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Suomi', // Finnish
@@ -458,7 +432,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '358',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Svenska', // Swedish
@@ -468,7 +441,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '46',
             codepage: 'cp850',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Kiswahili', // Swahili
@@ -478,7 +450,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '254',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Српски', // Serbian (Cyrillic)
@@ -488,7 +459,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '381',
             codepage: 'cp1251',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Română', // Romanian
@@ -498,7 +468,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '40',
             codepage: 'cp1250',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Ελληνικά', // Greek
@@ -508,7 +477,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '30',
             codepage: 'cp1253',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'العربية',
@@ -520,7 +488,6 @@ class Const {
             defaultAreaCode: '971',
             rtl: true,
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Українська', // Ukrainian
@@ -530,7 +497,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '380',
             codepage: 'cp1251',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Български', // Bulgarian
@@ -540,7 +506,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '359',
             codepage: 'cp1251',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Hrvatski', // Croatian
@@ -550,7 +515,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '385',
             codepage: 'cp1250',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Slovenščina', // Slovenian
@@ -560,7 +524,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '386',
             codepage: 'cp1250',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Slovenský', // Slovak
@@ -570,7 +533,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '421',
             codepage: 'cp1250',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Lietuvių', // Lithuanian
@@ -580,7 +542,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '370',
             codepage: 'cp1257',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Türkçe', // Turkish
@@ -590,7 +551,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '90',
             codepage: 'cp1254',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Svenska', // Swedish
@@ -600,7 +560,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '46',
             codepage: 'cp1252',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Русский', // Russian
@@ -610,7 +569,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '7',
             codepage: 'cp1251',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'עברית', // Hebrew
@@ -620,7 +578,7 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '972',
             codepage: 'cp1255',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
+
             rtl: true,
         },
         {
@@ -631,7 +589,7 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '98',
             codepage: 'cp1256',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
+
             rtl: true,
         },
         {
@@ -642,7 +600,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '371',
             codepage: 'cp1257',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Eesti', // Estonian
@@ -652,7 +609,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '372',
             codepage: 'cp1257',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'ትግርኛ', // Tigrinya
@@ -662,7 +618,6 @@ class Const {
             dateFormat: DateFormat.DAY_MONTH_YEAR,
             defaultAreaCode: '291',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
         {
             name: 'Монгол', // Mongolian
@@ -672,7 +627,6 @@ class Const {
             dateFormat: DateFormat.YEAR_MONTH_DAY,
             defaultAreaCode: '976',
             codepage: 'utf-8',
-            defaultPrintEncodeType: EncodeTypeEnum.IMG,
         },
     ];
     DATE_FORMAT = {
