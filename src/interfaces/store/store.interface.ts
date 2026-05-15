@@ -68,6 +68,19 @@ export interface Store {
     readonly needAuditNames: boolean; //如果店铺的名字有变化, 这里就要设置为需要重新审核
     readonly img: string;
     readonly phone?: string;
+    /**
+     * Geographic location for the store. Optional — old stores may not have it.
+     * Set via the manager's map-location picker flow on the App; consumed by
+     * delivery distance / static-map thumbnails / future routing features.
+     * Mirrors the server-side Mongoose subdoc shape in
+     * order-multi-server/src/stores/schemas/store.schema.ts.
+     */
+    readonly location?: {
+        lat: number;
+        lng: number;
+        formattedAddress?: string;
+        placeId?: string;
+    };
     description: string;
     readonly descriptions?: object;
     readonly type: string;
