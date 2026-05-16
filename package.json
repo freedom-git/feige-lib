@@ -8,7 +8,8 @@
     "build": "npm run test && tsc",
     "lint": "tsc --noEmit && eslint 'src/**/*.{js,ts}' --quiet --fix",
     "test": "jest",
-    "publish": "npm run build && npm publish --access public"
+    "prepublishOnly": "npm run build",
+    "release": "npm publish"
   },
   "husky": {
     "hooks": {
@@ -30,6 +31,9 @@
     "url": "https://github.com/freedom-git/feige-lib/issues"
   },
   "homepage": "https://github.com/freedom-git/feige-lib#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@types/big.js": "^6.1.2",
     "@types/jest": "^25.2.1",
