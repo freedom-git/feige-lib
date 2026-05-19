@@ -1,3 +1,11 @@
+# 5.21.0
+- add ReservationStatusEnum (WAITING / CANCELLED / COMPLETED) for cross-repo reservation feature
+- add UPPER_LIMIT constants: COMMON_HEADCOUNT_MAX, COMMON_CONTACT_NAME_MAX_LENGTH, COMMON_CONTACT_PHONE_MAX_LENGTH, DISH_COUNT_MAX, DISH_NOTE_MAX_LENGTH, RESERVATION_NOTE_MAX_LENGTH
+- add AGENTS.md documenting UPPER_LIMIT naming rules (COMMON_ vs domain prefix)
+# 5.20.0
+- add ADDRESS_DETAIL_MAX_LENGTH constant
+# 5.19.0
+- add Store.location field for map-location feature
 # 4.45.0
 - add store auditedNames
 # 4.44.0
