@@ -38,6 +38,7 @@ export * from './interfaces/store/specification.interface';
 export * from './interfaces/store/menu-export.interface';
 export { MenuImportModeEnum } from './enum/menu-io.enum';
 export * from './interfaces/order';
+export * from './interfaces/reservation/reservation.interface';
 export { PayCompanyEnum } from './enum/pay-company.enum';
 import * as moment from 'moment';
 import Big from 'big.js';
