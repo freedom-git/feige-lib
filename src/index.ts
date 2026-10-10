@@ -385,11 +385,13 @@ export function calcReceived(checkoutArr: Checkout[]): number {
  *
  * @param {number} receivablePrice  应收
  * @param {number} received  已收
+ * @param {string} currency  可选货币符号，大额货币只结算整数余额
  * @returns {number} 返回已收总金额
  */
-export function calcLeft(receivablePrice: number, received: number): number {
+export function calcLeft(receivablePrice: number, received: number, currency?: string): number {
     const left = receivablePrice - received;
-    return parseMoney(left);
+    const amount = parseMoney(left);
+    return CONST.LARGE_CURRENCY.includes(currency) ? Math.floor(amount) : amount;
 }
 
 /**
