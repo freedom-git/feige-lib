@@ -821,6 +821,17 @@ class Const {
             phoneCode: '244',
             countryCode: 'AO',
             zhHead: 'A',
+            setting: {
+                defaultCurrency: this.CURRENCY_SYMBOL.AOA,
+                timeZoneNum: 1,
+                agent: {
+                    instruction: 'WeChat: XYDJ8860',
+                    showPriceInStore: false,
+                    qrCode: '',
+                    phone: '+244 937318522',
+                    email: 'guyichen1018@gmail.com',
+                },
+            },
             continent: ContinentEnum.Africa,
         },
         {
