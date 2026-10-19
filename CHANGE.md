@@ -1,3 +1,7 @@
+# 5.23.0
+- add shared ascending and descending sort direction enum
+- add MAD and AOA currency formatting and Angola regional defaults
+- make balance settlement currency-aware for large currencies
 # 5.22.0
 - add Reservation and ReservationDish interfaces for cross-repo reservation feature (ReservationDish.type uses DishType enum; Reservation.status uses ReservationStatusEnum; Reservation.addTime accepts Date | string for BSON/wire compatibility)
 # 5.21.0

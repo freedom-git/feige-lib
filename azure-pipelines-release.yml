@@ -1,0 +1,48 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    displayName: Use Node.js 18
+    inputs:
+      versionSpec: 18.x
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - script: npm run build
+    displayName: Test and build
+
+  - bash: |
+      set -euo pipefail
+
+      if [ "$BUILD_SOURCEBRANCH" != "refs/heads/master" ]; then
+        echo "Publishing is only allowed from master."
+        exit 1
+      fi
+
+      if [ -z "${NPM_TOKEN:-}" ] || [ "$NPM_TOKEN" = "SET_AT_RUN_TIME" ]; then
+        echo "NPM_TOKEN must be supplied as a secret pipeline variable."
+        exit 1
+      fi
+
+      PACKAGE_NAME="$(node -p "require('./package.json').name")"
+      PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+
+      if npm view "$PACKAGE_NAME@$PACKAGE_VERSION" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+        echo "$PACKAGE_NAME@$PACKAGE_VERSION is already published."
+        exit 1
+      fi
+
+      NPMRC="$AGENT_TEMPDIRECTORY/feige-lib.npmrc"
+      trap 'rm -f "$NPMRC"' EXIT
+      printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$NPMRC"
+
+      npm whoami --userconfig "$NPMRC" --registry=https://registry.npmjs.org/
+      npm publish --ignore-scripts --userconfig "$NPMRC" --registry=https://registry.npmjs.org/ --access public
+    displayName: Publish npm package
+    env:
+      NPM_TOKEN: $(NPM_TOKEN)
