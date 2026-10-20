@@ -443,15 +443,6 @@ class Const {
             codepage: 'cp850',
         },
         {
-            name: 'Svenska', // Swedish
-            img: '',
-            code: 'sv',
-            speechCode: 'sv-SE',
-            dateFormat: DateFormat.DAY_MONTH_YEAR,
-            defaultAreaCode: '46',
-            codepage: 'cp850',
-        },
-        {
             name: 'Kiswahili', // Swahili
             img: '',
             code: 'sw',

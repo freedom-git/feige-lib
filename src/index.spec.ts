@@ -467,6 +467,10 @@ describe('开始运行单元测试', () => {
     });
 
     describe('根据店铺获取当前应该用的语言：getCurrentLangAndRange', () => {
+        it('语言代码不应该重复', () => {
+            const languageCodes = CONST.LANGUAGE.map((language) => language.code);
+            expect(new Set(languageCodes).size).toBe(languageCodes.length);
+        });
         it('浏览器是中文,店铺默认语言中文，什么包都没开通', () => {
             const browserLang = 'zh';
             const store = {

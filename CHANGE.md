@@ -1,3 +1,5 @@
+# 5.23.1
+- remove the duplicate Swedish language entry
 # 5.23.0
 - add shared ascending and descending sort direction enum
 - add MAD and AOA currency formatting and Angola regional defaults
