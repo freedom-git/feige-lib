@@ -51,6 +51,36 @@ steps:
 
       npm whoami --userconfig "$NPMRC" --registry=https://registry.npmjs.org/
       npm publish --ignore-scripts --userconfig "$NPMRC" --registry=https://registry.npmjs.org/ --access public
+
+      node - "$PACKAGE_NAME" "$PACKAGE_VERSION" <<'EOF'
+      const { execFileSync } = require('child_process');
+      const [pkgName, pkgVersion] = process.argv.slice(2);
+      const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+      for (let attempt = 1; attempt <= 24; attempt++) {
+        try {
+          const raw = execFileSync(
+            'npm',
+            ['view', `${pkgName}@${pkgVersion}`, '--json', '--registry=https://registry.npmjs.org/'],
+            { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+          );
+          const meta = JSON.parse(raw);
+          if (meta && meta.version === pkgVersion && meta.dist && meta.dist.tarball && meta.dist.integrity) {
+            const payload = {
+              name: pkgName,
+              version: meta.version,
+              resolved: meta.dist.tarball,
+              integrity: meta.dist.integrity,
+              dependencies: meta.dependencies || {},
+            };
+            console.log('NPM_LOCK_METADATA_JSON=' + JSON.stringify(payload));
+            process.exit(0);
+          }
+        } catch (_) {}
+        sleep(5000);
+      }
+      console.error(`Timed out waiting for ${pkgName}@${pkgVersion} metadata on registry.npmjs.org`);
+      process.exit(1);
+      EOF
     displayName: Publish npm package
     env:
       NPM_TOKEN: $(NPM_TOKEN)
