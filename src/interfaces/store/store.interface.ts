@@ -98,6 +98,7 @@ export interface Store {
     readonly subscription: Subscription;
     readonly date: string | Date;
     readonly setting: {
+        readonly disableCustomerNote?: boolean;
         autoConfirm: boolean;
         clientPay: boolean;
         waiterCheckout: boolean;
