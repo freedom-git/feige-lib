@@ -26,6 +26,7 @@ export enum PrintTypeEnum {
     Reception = 'reception',
     Chef = 'chef',
     Label = 'label',
+    OpenTableTicket = 'openTableTicket',
 }
 
 export enum EncodeTypeEnum {
