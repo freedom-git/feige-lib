@@ -1,30 +1,86 @@
 import { ClusterEnum } from '../../enum/cluster.enum';
 import { MarketClusterQueryStatusEnum, MarketStoreSubscriptionStatusEnum } from '../../enum/market-dashboard.enum';
 
-export interface MarketMetricComparison {
-    readonly currentValue: number;
-    readonly previousValue: number;
-}
-
-export interface MarketTrendPoint {
+export interface MarketStoreTrendPoint {
     readonly periodLabel: string;
-    readonly newUserCount: number;
-    readonly newStoreCount: number;
-    readonly cohortActivatedStoreCount: number;
-    readonly churnedStoreCount: number;
-    readonly activeSubscribedStoreCount: number;
-    readonly highFrequencySubscribedStoreCount: number;
+    readonly permanentCount: number;
+    readonly paidValidCount: number;
+    readonly paidExpiredCount: number;
+    readonly trialValidCount: number;
+    readonly trialExpiredCount: number;
     readonly permanentActiveStoreCount: number;
     readonly paidValidActiveStoreCount: number;
     readonly trialValidActiveStoreCount: number;
+    readonly highFrequencySubscribedStoreCount: number;
+    readonly everOrderedStoreCount: number;
+    readonly paidValidAnnualFeeRmb: number;
+    readonly activePaidAnnualFeeRmb: number;
+    readonly paidExpiredAnnualFeeRmb: number;
+}
+
+export interface MarketCountryTrendSeries {
+    readonly countryCode: string;
+    readonly totalStoreCount: number;
+    readonly recent30dValidOrderCount: number;
+    readonly cohortTrends: MarketStoreTrendPoint[];
+    readonly stockTrends: MarketStoreTrendPoint[];
+}
+
+export interface MarketOrderTrendPoint {
+    readonly periodLabel: string;
     readonly totalOrderCount: number;
     readonly validOrderCount: number;
     readonly qrValidOrderCount: number;
+    readonly activeStoreCount: number;
     readonly tableValidOrderCount: number;
     readonly buffetValidOrderCount: number;
     readonly serialValidOrderCount: number;
     readonly takeoutValidOrderCount: number;
     readonly fastOrderValidOrderCount: number;
+    readonly estimatedRmbPaidAmount: number;
+    readonly paidByCurrency: Record<string, { paidAmount: number; validOrderCount: number }>;
+}
+
+export interface MarketTargetStoreInfo {
+    readonly cluster: ClusterEnum;
+    readonly storeId: string;
+    readonly userId: string;
+    readonly storeName: string | null;
+    readonly countryCode: string;
+    readonly currency: string;
+    readonly subscriptionStatus: MarketStoreSubscriptionStatusEnum;
+}
+
+export interface MarketExpiringStoreItem {
+    readonly renewPriceRmb: number;
+    readonly agentId: string | null;
+    readonly agentName: string | null;
+    readonly isOfficialDirect: boolean;
+    readonly cluster: ClusterEnum;
+    readonly storeId: string;
+    readonly storeName: string | null;
+    readonly countryCode: string;
+    readonly expiresAt: string;
+    readonly recent30dValidOrderCount: number;
+    readonly contactPhone: string | null;
+    readonly contactEmail: string | null;
+}
+
+export interface MarketHighIntentStoreItem {
+    readonly avgDailyValidOrderCount: number;
+    readonly recentValidOrderCount: number;
+    readonly totalDishes: number;
+    readonly agentId: string | null;
+    readonly agentName: string | null;
+    readonly isOfficialDirect: boolean;
+    readonly subscriptionStatus: MarketStoreSubscriptionStatusEnum;
+    readonly trialExpiresAt: string | null;
+    readonly cluster: ClusterEnum;
+    readonly storeId: string;
+    readonly storeName: string | null;
+    readonly countryCode: string;
+    readonly contactPhone: string | null;
+    readonly contactEmail: string | null;
 }
 
 export interface MarketStoreSubscriptionBucket {
@@ -36,43 +92,13 @@ export interface MarketStoreSubscriptionBucket {
     readonly trialExpiredCount: number;
 }
 
-export interface MarketCountBucket {
-    readonly bucketKey: string;
-    readonly count: number;
-}
-
-export interface MarketPeriodGroupBucket {
-    readonly periodLabel: string;
-    readonly groupKey: string;
-    readonly count: number;
-}
-
 export interface MarketDashboardDistributions {
-    readonly storeCountBySubscription: Record<MarketStoreSubscriptionStatusEnum, number>;
-    readonly paidValidAnnualFeeRmb: number;
-    readonly paidExpiredAnnualFeeRmb: number;
-    readonly newStoresByMonth: MarketStoreSubscriptionBucket[];
     readonly storesByRenewPrice: MarketStoreSubscriptionBucket[];
-    readonly storesByExpiryMonth: MarketStoreSubscriptionBucket[];
     readonly storesByActivatedYears: MarketStoreSubscriptionBucket[];
-    readonly storesByCountry: MarketStoreSubscriptionBucket[];
-    readonly usersByCountry: MarketCountBucket[];
-    readonly newUsersByMonthAndCountry: MarketPeriodGroupBucket[];
-    readonly storesByCurrencyAndLang: Record<'currency' | 'defaultLang' | 'timeZoneNum', MarketCountBucket[]>;
-    readonly storeScaleDistributions: Record<
-        | 'areas'
-        | 'tables'
-        | 'dishes'
-        | 'classifications'
-        | 'specifications'
-        | 'receptionPrinters'
-        | 'chefPrinters'
-        | 'labelPrinters'
-        | 'tableLimit'
-        | 'dishLimit',
-        MarketCountBucket[]
+    readonly storesByScale: Record<
+        'tables' | 'dishes' | 'receptionPrinters' | 'chefPrinters' | 'labelPrinters',
+        MarketStoreSubscriptionBucket[]
     >;
-    readonly paidOrderAmountByCurrency: Record<string, number>;
 }
 
 export interface MarketClusterStatusInfo {
@@ -82,19 +108,13 @@ export interface MarketClusterStatusInfo {
 }
 
 export interface MarketDashboardOverview {
-    readonly newUsers: MarketMetricComparison;
-    readonly newStores: MarketMetricComparison;
-    readonly cohortActivatedStores: MarketMetricComparison;
-    readonly churnedStores: MarketMetricComparison;
-    readonly activeSubscribedStores: MarketMetricComparison;
-    readonly highFrequencySubscribedStores: MarketMetricComparison;
-    readonly activeStores: MarketMetricComparison;
-    readonly totalOrderCount: number;
-    readonly validOrders: MarketMetricComparison;
-    readonly qrValidOrderCount: number;
-    readonly averageDailyActiveStoresIn30Days: number;
-    readonly activeStoresIn30Days: number;
-    readonly trends: MarketTrendPoint[];
+    readonly cohortStoreTrends: MarketStoreTrendPoint[];
+    readonly stockStoreTrends: MarketStoreTrendPoint[];
+    readonly expiringStoresIn30Days: MarketExpiringStoreItem[];
+    readonly highIntentNewStores: MarketHighIntentStoreItem[];
+    readonly countryTrends: MarketCountryTrendSeries[];
+    readonly orderTrends: MarketOrderTrendPoint[];
+    readonly targetStore: MarketTargetStoreInfo | null;
     readonly distributions: MarketDashboardDistributions;
     readonly clusterStatuses: MarketClusterStatusInfo[];
 }
