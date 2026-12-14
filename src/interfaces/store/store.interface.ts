@@ -99,6 +99,11 @@ export interface Store {
     readonly date: string | Date;
     readonly setting: {
         readonly disableCustomerNote?: boolean;
+        readonly tableShowTempQrcodeButton?: boolean;
+        readonly reservationEnabled?: boolean;
+        readonly manualOpenTable?: boolean;
+        readonly autoPrintOpenTableTicket?: boolean;
+        readonly onlyOpenTableTicketQrOrder?: boolean;
         autoConfirm: boolean;
         clientPay: boolean;
         waiterCheckout: boolean;
