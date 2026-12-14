@@ -108,6 +108,7 @@ export interface MarketClusterStatusInfo {
 }
 
 export interface MarketDashboardOverview {
+    readonly isCalculating: boolean;
     readonly cohortStoreTrends: MarketStoreTrendPoint[];
     readonly stockStoreTrends: MarketStoreTrendPoint[];
     readonly expiringStoresIn30Days: MarketExpiringStoreItem[];

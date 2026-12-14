@@ -22,7 +22,7 @@ export enum MarketClusterQueryStatusEnum {
  * 市场看板跨集群查询协议常量与静态货币折算人民币参考汇率表
  */
 export class MarketProtocolConstants {
-    public static readonly MARKET_API_VERSION = '2';
+    public static readonly MARKET_API_VERSION = '3';
 
     public static readonly CURRENCY_TO_RMB_RATES: Readonly<Record<string, number>> = Object.freeze({
         '¥': 1,
