@@ -31,6 +31,9 @@ export * from './interfaces/member/member.interface';
 export * from './interfaces/member/member-transaction.interface';
 export * from './interfaces/store/store.interface';
 export * from './interfaces/common/language.interface';
+// @blueprint feige-lib-regional-contracts 统一导出全平台公共联系方式接口与跨后端共用的代理商领域接口。
+export * from './interfaces/common/public-contacts.interface';
+export * from './interfaces/agent/agent.interface';
 export * from './interfaces/store/subscription.interface';
 export * from './interfaces/store/dish.interface';
 export * from './interfaces/store/classification.interface';
