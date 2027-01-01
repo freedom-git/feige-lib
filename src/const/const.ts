@@ -2,6 +2,7 @@ import { DateFormat } from '../enum/common.enum';
 
 import { ContinentEnum } from '../enum/continent.enum';
 import { LanguageItem } from '../interfaces/common/language.interface';
+import { PublicContactChannel } from '../interfaces/common/public-contacts.interface';
 class Const {
     readonly ROLE = {
         MANAGER: 'manager',
@@ -191,7 +192,18 @@ class Const {
             NAME: 'AI Token',
         },
     };
-    PROBATION = 10; // 公共试用期，当具体模块下没有该字段时，取这里的数据，单位：日
+    // @blueprint feige-lib-const-class 全平台各功能模块统一的默认免费试用天数（14 天；新建门店仅自动开通基础包，其他模块由商户在商城手动开通 14 天试用）。
+    PROBATION = 14;
+    // @blueprint feige-lib-const-class 公开联系方式的七个固定字段键名与各端渲染顺序。
+    readonly PUBLIC_CONTACT_CHANNELS: readonly PublicContactChannel[] = [
+        'phone',
+        'email',
+        'whatsapp',
+        'wechat',
+        'zalo',
+        'line',
+        'telegram',
+    ];
     LANGUAGE: LanguageItem[] = [
         {
             name: '汉语',
@@ -785,6 +797,7 @@ class Const {
     AI_MENU_TRANSLATE_TIMEOUT = 300000; // 5 minutes
     AI_MENU_TRANSLATE_MAX_ITEMS = 6000; // max source-target pairs for translation
     DISH_IMG_DEFAULT = 'https://feige-img-hub.oss-cn-hangzhou.aliyuncs.com/1592144190779-QRTrDtCm2n.jpg';
+    // @blueprint feige-lib-const-class 按国家维度统一记录中英文国名、电话区号、唯一标准二位 ISO 代码及建店默认货币、时区与现金面额。
     AREA_CODE: {
         continent: ContinentEnum;
         en: string;
@@ -796,13 +809,6 @@ class Const {
         setting?: {
             defaultCurrency: string;
             timeZoneNum: number;
-            agent: {
-                instruction: string;
-                showPriceInStore: boolean;
-                qrCode: string;
-                phone?: string;
-                email?: string;
-            };
             cashDenominations?: number[];
         };
     }[] = [
@@ -815,13 +821,6 @@ class Const {
             setting: {
                 defaultCurrency: this.CURRENCY_SYMBOL.AOA,
                 timeZoneNum: 1,
-                agent: {
-                    instruction: 'WeChat: XYDJ8860',
-                    showPriceInStore: false,
-                    qrCode: '',
-                    phone: '+244 937318522',
-                    email: 'guyichen1018@gmail.com',
-                },
             },
             continent: ContinentEnum.Africa,
         },
@@ -890,6 +889,14 @@ class Const {
             continent: ContinentEnum.Asia,
         },
         {
+            en: 'Aruba',
+            zh: '阿鲁巴',
+            phoneCode: '297',
+            countryCode: 'AW',
+            zhHead: 'A',
+            continent: ContinentEnum.NorthAmerica,
+        },
+        {
             en: 'Ascension',
             zh: '阿森松',
             phoneCode: '247',
@@ -906,11 +913,6 @@ class Const {
             setting: {
                 defaultCurrency: '$',
                 timeZoneNum: 10,
-                agent: {
-                    instruction: 'qrorder.au@gmail.com',
-                    showPriceInStore: false,
-                    qrCode: '',
-                },
             },
             continent: ContinentEnum.Oceania,
         },
@@ -1003,12 +1005,28 @@ class Const {
             continent: ContinentEnum.NorthAmerica,
         },
         {
+            en: 'Bhutan',
+            zh: '不丹',
+            phoneCode: '975',
+            countryCode: 'BT',
+            zhHead: 'B',
+            continent: ContinentEnum.Asia,
+        },
+        {
             en: 'Bolivia',
             zh: '玻利维亚',
             phoneCode: '591',
             countryCode: 'BO',
             zhHead: 'B',
             continent: ContinentEnum.SouthAmerica,
+        },
+        {
+            en: 'Bosnia and Herzegovina',
+            zh: '波黑',
+            phoneCode: '387',
+            countryCode: 'BA',
+            zhHead: 'B',
+            continent: ContinentEnum.Europe,
         },
         {
             en: 'Botswana',
@@ -1084,13 +1102,6 @@ class Const {
             setting: {
                 defaultCurrency: '$',
                 timeZoneNum: -5,
-                agent: {
-                    instruction: undefined,
-                    showPriceInStore: false,
-                    qrCode: 'https://feige-img-hub.oss-cn-hangzhou.aliyuncs.com/canada.jpeg',
-                    phone: '5148986618',
-                    email: 'info@feige.ca',
-                },
             },
             continent: ContinentEnum.NorthAmerica,
         },
@@ -1168,11 +1179,27 @@ class Const {
             continent: ContinentEnum.NorthAmerica,
         },
         {
+            en: 'Croatia',
+            zh: '克罗地亚',
+            phoneCode: '385',
+            countryCode: 'HR',
+            zhHead: 'K',
+            continent: ContinentEnum.Europe,
+        },
+        {
             en: 'Cuba',
             zh: '古巴',
             phoneCode: '53',
             countryCode: 'CU',
             zhHead: 'G',
+            continent: ContinentEnum.NorthAmerica,
+        },
+        {
+            en: 'Curacao',
+            zh: '库拉索',
+            phoneCode: '599',
+            countryCode: 'CW',
+            zhHead: 'K',
             continent: ContinentEnum.NorthAmerica,
         },
         {
@@ -1206,6 +1233,14 @@ class Const {
             countryCode: 'DJ',
             zhHead: 'J',
             continent: ContinentEnum.Africa,
+        },
+        {
+            en: 'Dominica',
+            zh: '多米尼克',
+            phoneCode: '1767',
+            countryCode: 'DM',
+            zhHead: 'D',
+            continent: ContinentEnum.NorthAmerica,
         },
         {
             en: 'Dominica Rep.',
@@ -1745,6 +1780,14 @@ class Const {
             continent: ContinentEnum.Asia,
         },
         {
+            en: 'Montenegro',
+            zh: '黑山',
+            phoneCode: '382',
+            countryCode: 'ME',
+            zhHead: 'H',
+            continent: ContinentEnum.Europe,
+        },
+        {
             en: 'Montserrat Is',
             zh: '蒙特塞拉特岛',
             phoneCode: '1664',
@@ -1847,6 +1890,14 @@ class Const {
             countryCode: 'KP',
             zhHead: 'C',
             continent: ContinentEnum.Asia,
+        },
+        {
+            en: 'North Macedonia',
+            zh: '北马其顿',
+            phoneCode: '389',
+            countryCode: 'MK',
+            zhHead: 'B',
+            continent: ContinentEnum.Europe,
         },
         {
             en: 'Norway',
@@ -1975,6 +2026,22 @@ class Const {
             countryCode: 'RU',
             zhHead: 'E',
             continent: ContinentEnum.Asia,
+        },
+        {
+            en: 'Rwanda',
+            zh: '卢旺达',
+            phoneCode: '250',
+            countryCode: 'RW',
+            zhHead: 'L',
+            continent: ContinentEnum.Africa,
+        },
+        {
+            en: 'Saint Kitts and Nevis',
+            zh: '圣基茨和尼维斯',
+            phoneCode: '1869',
+            countryCode: 'KN',
+            zhHead: 'S',
+            continent: ContinentEnum.NorthAmerica,
         },
         {
             en: 'Saint Lucia',
@@ -2123,22 +2190,6 @@ class Const {
             continent: ContinentEnum.Asia,
         },
         {
-            en: 'St.Lucia',
-            zh: '圣卢西亚',
-            phoneCode: '1758',
-            countryCode: 'LC',
-            zhHead: 'S',
-            continent: ContinentEnum.NorthAmerica,
-        },
-        {
-            en: 'St.Vincent',
-            zh: '圣文森特',
-            phoneCode: '1784',
-            countryCode: 'VC',
-            zhHead: 'S',
-            continent: ContinentEnum.NorthAmerica,
-        },
-        {
             en: 'Sudan',
             zh: '苏丹',
             phoneCode: '249',
@@ -2217,6 +2268,14 @@ class Const {
             phoneCode: '66',
             countryCode: 'TH',
             zhHead: 'T',
+            continent: ContinentEnum.Asia,
+        },
+        {
+            en: 'Timor-Leste',
+            zh: '东帝汶',
+            phoneCode: '670',
+            countryCode: 'TL',
+            zhHead: 'D',
             continent: ContinentEnum.Asia,
         },
         {
@@ -2343,11 +2402,6 @@ class Const {
             setting: {
                 defaultCurrency: '₫',
                 timeZoneNum: 7,
-                agent: {
-                    instruction: 'Vui lòng quét mã để được hỗ trợ',
-                    showPriceInStore: false,
-                    qrCode: 'https://feige-img-hub.oss-cn-hangzhou.aliyuncs.com/feige/agent/vi-agent-qr.jpeg',
-                },
                 cashDenominations: [500000, 200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000],
             },
             continent: ContinentEnum.Asia,
@@ -2361,12 +2415,12 @@ class Const {
             continent: ContinentEnum.Asia,
         },
         {
-            en: 'Yugoslavia',
-            zh: '南斯拉夫',
+            en: 'Serbia',
+            zh: '塞尔维亚',
             phoneCode: '381',
-            countryCode: 'YU',
-            zhHead: 'N',
-            continent: ContinentEnum.Europe, // Note: Yugoslavia has dissolved; this entry might refer to one of its successor states.
+            countryCode: 'RS',
+            zhHead: 'S',
+            continent: ContinentEnum.Europe,
         },
         {
             en: 'Zimbabwe',
@@ -2377,12 +2431,12 @@ class Const {
             continent: ContinentEnum.Africa,
         },
         {
-            en: 'Zaire',
-            zh: '扎伊尔',
+            en: 'Congo (DRC)',
+            zh: '刚果民主共和国',
             phoneCode: '243',
-            countryCode: 'ZR',
-            zhHead: 'Z',
-            continent: ContinentEnum.Africa, // Note: Zaire is now known as the Democratic Republic of the Congo.
+            countryCode: 'CD',
+            zhHead: 'G',
+            continent: ContinentEnum.Africa,
         },
         {
             en: 'Zambia',
